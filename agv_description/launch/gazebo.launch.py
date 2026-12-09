@@ -18,4 +18,10 @@ def generate_launch_description():
              parameters=[{'robot_description': urdf, 'use_sim_time': True}]),
         Node(package='ros_gz_sim', executable='create',
              arguments=['-topic', 'robot_description', '-name', 'agv', '-z', '0.1']),
+          Node(package='ros_gz_bridge', executable='parameter_bridge',
+             arguments=['/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock']),
+        Node(package='controller_manager', executable='spawner',
+             arguments=['joint_state_broadcaster', '--controller-manager-timeout', '60']),
+        Node(package='controller_manager', executable='spawner',
+             arguments=['diff_drive_controller', '--controller-manager-timeout', '60']),
     ])
