@@ -13,6 +13,6 @@ diff_drive_controller:
     right_wheel_names: ["base_link_right_wheel_joint"]
     wheel_separation: 0.46
     wheel_radius: 0.1
-    base_frame_id: base_link
+    base_frame_id: base_footprint
     odom_frame_id: odom
     enable_odom_tf: true

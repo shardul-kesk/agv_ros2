@@ -13,7 +13,7 @@ def generate_launch_description():
     return LaunchDescription([
         SetEnvironmentVariable('GZ_SIM_RESOURCE_PATH', os.path.dirname(pkg)),
         IncludeLaunchDescription(PythonLaunchDescriptionSource(gz_sim),
-                                 launch_arguments={'gz_args': '-r empty.sdf'}.items()),
+                                 launch_arguments={'gz_args': '-r ' + os.path.join(pkg, 'worlds', 'agv_world.sdf')}.items()),
         Node(package='robot_state_publisher', executable='robot_state_publisher',
              parameters=[{'robot_description': urdf, 'use_sim_time': True}]),
         Node(package='ros_gz_sim', executable='create',
@@ -24,4 +24,7 @@ def generate_launch_description():
              arguments=['joint_state_broadcaster', '--controller-manager-timeout', '60']),
         Node(package='controller_manager', executable='spawner',
              arguments=['diff_drive_controller', '--controller-manager-timeout', '60']),
+           Node(package='ros_gz_bridge', executable='parameter_bridge',
+             arguments=['/scan@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan',
+                        '/imu@sensor_msgs/msg/Imu[gz.msgs.IMU']),
     ])
